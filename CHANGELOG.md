@@ -8,6 +8,53 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-08
+
+### Added
+
+- `lint.single-variant-branch` reports a branch that one variant of an enum decides ([#160])
+- `lint.external-type-in-port` accepts crates that a project names in `allowed-crates` ([#165])
+- `lint.single-variant-branch` skips the enums that a project names in `non-exhaustive`, and its finding prints the path to name ([#171])
+- `lint.doc-summary-period` attaches a fix that deletes the final period ([#178])
+- `lint.function-scoped-import` attaches a fix that moves the import to the top of the module ([#178])
+- `lint.unsorted-test` attaches a fix that sorts the tests of the module ([#178])
+- `lint.derive-order` attaches a fix that writes the derives in the expected order ([#179])
+- `lint.facade-bypass-import` attaches a fix that imports the path through the facade ([#179])
+- `lint.inline-doc-link` attaches a fix that turns the inline link into a reference link ([#179])
+- `lint.unprefixed-submodule-path` attaches a fix that inserts `self::` before the submodule ([#179])
+
+### Changed
+
+- The rules build against stiles 0.5.0 from crates.io. The prebuilt rules need plugin ABI 0.10 ([#159])
+- `lint.single-variant-branch` no longer reports a let-else in test code whose `else` panics ([#161])
+- The rules build against stiles 0.6.0 from crates.io. The prebuilt rules need plugin ABI 0.11 ([#166])
+- Each rule declares the decorations it reads, so stiles computes only those ([#170])
+- The rules build against stiles 0.7.0 from crates.io. The prebuilt rules need plugin ABI 0.12 ([#170])
+- The rules build against stiles 0.7.1 from crates.io. The prebuilt rules need plugin ABI 0.12 ([#171])
+- The rules build against stiles 0.8.0 from crates.io. The prebuilt rules need plugin ABI 0.12 ([#173])
+- The rules build against stiles 0.9.0 from crates.io. The prebuilt rules need plugin ABI 0.12 ([#174])
+- The rules that spare test code, binaries, examples, and build scripts read the `TestCode` and `Target` decorations instead of guessing from attributes and file paths ([#174])
+- `lint.external-type-in-port` follows glob imports and re-exports to the crate that defines a type ([#176])
+- `lint.facade-bypass-import` knows the crate of a path through a rename, an `extern crate` alias, or a glob import ([#176])
+- `lint.io-in-pure-function` follows glob imports, renames, and re-exports to the I/O it reaches ([#176])
+- `lint.open-vocabulary` follows glob imports, renames, and re-exports to the type they name ([#176])
+- `lint.single-variant-branch` tells an imported variant from a struct in a pattern ([#176])
+- `lint.terminal-output` follows glob imports, renames, and re-exports to the standard library ([#176])
+
+### Removed
+
+- `lint.if-let-with-else` no longer exists, `lint.single-variant-branch` replaces it ([#160])
+- `lint.matches-macro` no longer exists, `lint.single-variant-branch` replaces it ([#160])
+- `lint.em-dash-aside` no longer exists, so an em dash in a comment is no longer a finding ([#168])
+
+### Fixed
+
+- `lint.repeated-primitive-params` skips the methods of a trait impl, whose signature the trait owns ([#156])
+- `lint.derive-order` no longer reports a derive list that ends in a trailing comma ([#162])
+- `lint.missing-examples-doc` no longer reports an item that no other crate can name ([#166])
+- `lint.single-variant-branch` no longer reports `Some`, `Ok`, or `Err` around a struct pattern that binds every field ([#171])
+- `lint.unprefixed-submodule-path` no longer reports a `use` path in a crate of the edition 2015 ([#179])
+
 ## [0.4.0] - 2026-11-06
 
 ### Added
@@ -133,3 +180,19 @@ and this project adheres to
 [#130]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/130
 [#131]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/131
 [#143]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/143
+[0.5.0]: https://github.com/aonyx-ai/stiles-aonyx-rules/releases/tag/stiles-aonyx-rules@0.5.0
+[#160]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/160
+[#165]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/165
+[#171]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/171
+[#178]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/178
+[#179]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/179
+[#159]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/159
+[#161]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/161
+[#166]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/166
+[#170]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/170
+[#173]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/173
+[#174]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/174
+[#176]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/176
+[#168]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/168
+[#156]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/156
+[#162]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/162
