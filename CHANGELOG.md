@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1] - 2026-12-17
+
+### Fixed
+
+- `lint.terminal-output` and `lint.pub-anyhow-result` spare the root of a binary whose `main` a macro declares ([#216])
+
 ## [0.5.0] - 2026-12-08
 
 ### Added
@@ -196,3 +202,5 @@ and this project adheres to
 [#168]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/168
 [#156]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/156
 [#162]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/162
+[0.5.1]: https://github.com/aonyx-ai/stiles-aonyx-rules/releases/tag/stiles-aonyx-rules@0.5.1
+[#216]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/216
