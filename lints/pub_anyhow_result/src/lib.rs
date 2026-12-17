@@ -51,7 +51,8 @@ const ANYHOW_ERROR: TypePathRef<'static> = TypePathRef::builder()
 /// because the command framework fixes its signature. It skips every
 /// function in the root file of a binary, because that is where a binary
 /// reports its errors. The kinds of the `Target` decoration of that file
-/// are only binaries, and the file declares `fn main`. The rule skips test
+/// are only binaries, and the file declares `fn main`. A macro named `main`,
+/// such as `clawless::main!()`, declares it too. The rule skips test
 /// code, which the Rust provider marks with the `TestCode` decoration. That
 /// is a function under `#[test]` or under a `cfg` that holds only in tests.
 /// A file is test code too when the kinds of its `Target` decoration are
