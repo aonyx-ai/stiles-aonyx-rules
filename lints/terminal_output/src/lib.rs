@@ -43,8 +43,9 @@ const PRINT_MACROS: [&str; 4] = ["print", "println", "eprint", "eprintln"];
 ///
 /// The rule skips the root of a binary, where the program meets the
 /// terminal. The kinds of the `Target` decoration of that file are only
-/// binaries, and the file declares `fn main`. The other modules of a binary
-/// are checked. The rule skips a file whose kinds are only build scripts
+/// binaries, and the file declares `fn main`. A macro named `main`, such as
+/// `clawless::main!()`, declares it too. The other modules of a binary are
+/// checked. The rule skips a file whose kinds are only build scripts
 /// and examples. A build script talks to cargo through standard output, and
 /// an example is a program that shows its output to a person.
 ///
@@ -487,6 +488,24 @@ mod tests {
         let source = "#[bench]\nfn b(bencher: &mut Bencher) { println!(\"x\"); }";
 
         let messages = messages_attaching(source, |tree| test_decorations::mark(tree, "fn b"));
+
+        assert!(messages.is_empty());
+    }
+
+    #[test]
+    fn binary_module_is_flagged() {
+        let source = "fn report() { eprintln!(\"x\"); }";
+
+        let messages = messages_in_target(source, [TargetKind::Binary]);
+
+        assert_eq!(messages, vec![print_message("eprintln")]);
+    }
+
+    #[test]
+    fn binary_root_a_macro_declares_is_not_flagged() {
+        let source = "clawless::main!();\nfn report() { eprintln!(\"x\"); }";
+
+        let messages = messages_in_target(source, [TargetKind::Binary]);
 
         assert!(messages.is_empty());
     }
