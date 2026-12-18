@@ -48,6 +48,7 @@ todo_comment = { path = "../../lints/todo_comment", default-features = false }
 unprefixed_submodule_path = { path = "../../lints/unprefixed_submodule_path", default-features = false }
 unseparated_test_body = { path = "../../lints/unseparated_test_body", default-features = false }
 unsorted_test = { path = "../../lints/unsorted_test", default-features = false }
+untyped_error = { path = "../../lints/untyped_error", default-features = false }
 wildcard_match_arm = { path = "../../lints/wildcard_match_arm", default-features = false }
 
 [lints]

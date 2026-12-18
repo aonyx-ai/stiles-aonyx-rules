@@ -941,6 +941,7 @@ dependencies = [
  "unprefixed_submodule_path",
  "unseparated_test_body",
  "unsorted_test",
+ "untyped_error",
  "wildcard_match_arm",
 ]
 
@@ -1273,6 +1274,17 @@ dependencies = [
 
 [[package]]
 name = "unsorted_test"
+version = "0.5.1"
+dependencies = [
+ "example_pair",
+ "stiles-plugin",
+ "stiles-rust",
+ "stiles-testing",
+ "stiles-types",
+]
+
+[[package]]
+name = "untyped_error"
 version = "0.5.1"
 dependencies = [
  "example_pair",
