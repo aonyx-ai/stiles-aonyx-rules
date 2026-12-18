@@ -95,9 +95,12 @@ mod tests {
 
     #[test]
     fn lint_sources_finds_the_rules() {
+        let rule =
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../lints/todo_comment/src/lib.rs");
+
         let files = lint_sources();
 
-        assert!(!files.is_empty());
+        assert!(files.contains(&rule), "{files:?}");
     }
 
     #[test]

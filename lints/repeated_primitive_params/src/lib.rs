@@ -633,8 +633,9 @@ mod tests {
         for source in boundary::corpus::REPORTED {
             let diagnostics = run_with_boundary_attributes(source, boundary::corpus::ATTRIBUTES);
 
-            assert!(
-                !diagnostics.is_empty(),
+            assert_eq!(
+                diagnostics.len(),
+                1,
                 "should report a signature on no boundary: {source}"
             );
         }

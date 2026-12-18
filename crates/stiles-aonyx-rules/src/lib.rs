@@ -45,4 +45,5 @@ pub use unprefixed_submodule_path;
 pub use unseparated_test_body;
 pub use unsorted_test;
 pub use untyped_error;
+pub use weak_assertion;
 pub use wildcard_match_arm;

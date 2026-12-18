@@ -175,12 +175,16 @@ mod tests {
 
     use super::*;
 
-    /// Asserts that the rule reports `source` and attaches no fix to any
-    /// finding
-    fn assert_unfixed(source: &str) {
+    /// Asserts that the rule reports `source` with `findings` findings and
+    /// attaches no fix to any of them
+    fn assert_unfixed(source: &str, findings: usize) {
         let diagnostics = run(source);
 
-        assert!(!diagnostics.is_empty(), "the rule should report {source:?}");
+        assert_eq!(
+            diagnostics.len(),
+            findings,
+            "the rule should report {source:?}"
+        );
         for diagnostic in &diagnostics {
             assert_diagnostic(diagnostic).has_no_fix();
         }
@@ -207,7 +211,7 @@ mod tests {
 
     #[test]
     fn block_doc_comment_on_one_line_has_no_fix() {
-        assert_unfixed("/** See [a](https://example.com) now */\nfn f() {}");
+        assert_unfixed("/** See [a](https://example.com) now */\nfn f() {}", 1);
     }
 
     fn run_documented(source: &str) -> Vec<stiles_types::Diagnostic> {
@@ -231,17 +235,21 @@ mod tests {
 
     #[test]
     fn block_doc_comment_without_stars_has_no_fix() {
-        assert_unfixed("/**\n   See [a](https://example.com)\n */\nfn f() {}");
+        assert_unfixed("/**\n   See [a](https://example.com)\n */\nfn f() {}", 1);
     }
     #[test]
     fn definition_like_line_inside_a_paragraph_has_no_fix() {
-        assert_unfixed("/// See [a](https://example.com)\n/// [a]: https://example.com\nfn f() {}");
+        assert_unfixed(
+            "/// See [a](https://example.com)\n/// [a]: https://example.com\nfn f() {}",
+            1,
+        );
     }
 
     #[test]
     fn definition_with_another_url_has_no_fix() {
         assert_unfixed(
             "/// See [a](https://example.com/a)\n///\n/// [a]: https://example.com/b\nfn f() {}",
+            1,
         );
     }
 
@@ -263,7 +271,7 @@ mod tests {
 
     #[test]
     fn empty_destination_has_no_fix() {
-        assert_unfixed("/// See [a]() now\nfn f() {}");
+        assert_unfixed("/// See [a]() now\nfn f() {}", 1);
     }
 
     #[test]
@@ -543,28 +551,32 @@ mod tests {
 
     #[test]
     fn link_across_two_lines_has_no_fix() {
-        assert_unfixed("/// See [the\n/// docs](https://example.com) now\nfn f() {}");
+        assert_unfixed(
+            "/// See [the\n/// docs](https://example.com) now\nfn f() {}",
+            1,
+        );
     }
 
     #[test]
     fn link_after_brackets_has_no_fix() {
-        assert_unfixed("/// See [b][a](https://example.com) now\nfn f() {}");
+        assert_unfixed("/// See [b][a](https://example.com) now\nfn f() {}", 1);
     }
 
     #[test]
     fn link_before_a_colon_has_no_fix() {
-        assert_unfixed("/// [a](https://example.com): the site\nfn f() {}");
+        assert_unfixed("/// [a](https://example.com): the site\nfn f() {}", 1);
     }
 
     #[test]
     fn link_before_a_parenthesis_has_no_fix() {
-        assert_unfixed("/// See [a](https://example.com)(b) now\nfn f() {}");
+        assert_unfixed("/// See [a](https://example.com)(b) now\nfn f() {}", 1);
     }
 
     #[test]
     fn link_before_brackets_has_no_fix() {
         assert_unfixed(
             "/// See [a](https://example.com)[b] now\n///\n/// [b]: https://example.com/b\nfn f() {}",
+            1,
         );
     }
 
@@ -610,22 +622,28 @@ mod tests {
 
     #[test]
     fn link_text_used_as_a_shortcut_elsewhere_has_no_fix() {
-        assert_unfixed("/// Holds a [Vec] and a [Vec](https://example.com)\nfn f() {}");
+        assert_unfixed(
+            "/// Holds a [Vec] and a [Vec](https://example.com)\nfn f() {}",
+            1,
+        );
     }
 
     #[test]
     fn link_text_with_a_code_span_has_no_fix() {
-        assert_unfixed("/// Uses [`HashMap`](std::collections::HashMap) internally\nfn f() {}");
+        assert_unfixed(
+            "/// Uses [`HashMap`](std::collections::HashMap) internally\nfn f() {}",
+            1,
+        );
     }
 
     #[test]
     fn link_text_with_emphasis_has_no_fix() {
-        assert_unfixed("/// See [*the* docs](https://example.com)\nfn f() {}");
+        assert_unfixed("/// See [*the* docs](https://example.com)\nfn f() {}", 1);
     }
 
     #[test]
     fn link_text_with_nested_brackets_has_no_fix() {
-        assert_unfixed("/// See [a [b] c](https://example.com)\nfn f() {}");
+        assert_unfixed("/// See [a [b] c](https://example.com)\nfn f() {}", 1);
     }
 
     #[test]
@@ -658,6 +676,7 @@ mod tests {
     fn same_text_with_two_urls_has_no_fix() {
         assert_unfixed(
             "/// See [a](https://example.com/1) and [A](https://example.com/2)\nfn f() {}",
+            2,
         );
     }
 
@@ -709,7 +728,10 @@ mod tests {
 
     #[test]
     fn unclosed_code_fence_at_the_end_has_no_fix() {
-        assert_unfixed("/// See [a](https://example.com)\n/// ```\n/// f();\nfn f() {}");
+        assert_unfixed(
+            "/// See [a](https://example.com)\n/// ```\n/// f();\nfn f() {}",
+            1,
+        );
     }
 
     mod typescript {
