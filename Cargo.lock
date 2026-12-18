@@ -242,6 +242,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "discarded_error"
+version = "0.5.1"
+dependencies = [
+ "example_pair",
+ "stiles-plugin",
+ "stiles-rust",
+ "stiles-testing",
+ "stiles-types",
+]
+
+[[package]]
 name = "doc_comment"
 version = "0.5.1"
 dependencies = [
@@ -914,6 +925,7 @@ dependencies = [
  "bool_param",
  "commented_out_code",
  "derive_order",
+ "discarded_error",
  "doc_summary_period",
  "doc_summary_person",
  "error_enum_shape",
