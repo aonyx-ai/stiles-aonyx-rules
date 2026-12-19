@@ -42,6 +42,7 @@ open_vocabulary = { path = "../../lints/open_vocabulary", default-features = fal
 outer_module_doc = { path = "../../lints/outer_module_doc", default-features = false }
 pub_anyhow_result = { path = "../../lints/pub_anyhow_result", default-features = false }
 pub_field = { path = "../../lints/pub_field", default-features = false }
+regex_per_call = { path = "../../lints/regex_per_call", default-features = false }
 repeated_field_access = { path = "../../lints/repeated_field_access", default-features = false }
 repeated_primitive_params = { path = "../../lints/repeated_primitive_params", default-features = false }
 select_macro = { path = "../../lints/select_macro", default-features = false }

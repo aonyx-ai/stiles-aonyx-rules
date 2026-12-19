@@ -755,6 +755,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
 
 [[package]]
+name = "regex_per_call"
+version = "0.5.1"
+dependencies = [
+ "example_pair",
+ "stiles-plugin",
+ "stiles-rust",
+ "stiles-testing",
+ "stiles-types",
+]
+
+[[package]]
 name = "repeated_field_access"
 version = "0.5.1"
 dependencies = [
@@ -980,6 +991,7 @@ dependencies = [
  "outer_module_doc",
  "pub_anyhow_result",
  "pub_field",
+ "regex_per_call",
  "repeated_field_access",
  "repeated_primitive_params",
  "select_macro",
