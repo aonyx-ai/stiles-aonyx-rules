@@ -8,6 +8,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.2] - 2026-12-19
+
+### Added
+
+- `lint.discarded-error` reports a `Result` whose error a default value or `filter_map` discards ([#221])
+- `lint.test-only-branch` reports a `cfg!` on `test` in shipped code, and a `#[cfg]` on `test` on a statement or an expression in a block ([#223])
+- `lint.untyped-error` reports an error type that a caller cannot match on: `String`, `&str`, `()`, or `Box<dyn Error>` ([#219])
+- `lint.conditional-assertion` reports an assertion in a test that stands inside a branch of an `if`, a `match`, or a `while let` ([#225])
+- `lint.weak-assertion` reports an assertion in a test that checks only `is_ok`, `is_err`, `is_some`, or that a collection is not empty ([#224])
+- `lint.cloning-getter` reports a getter that returns a clone of its field instead of a borrow ([#227])
+- `lint.select-macro` reports a call of `tokio::select!`, `futures::select!`, or `futures::select_biased!` ([#229])
+- `lint.unbounded-channel` reports a call that makes a channel without a bound, such as `tokio::sync::mpsc::unbounded_channel` or `std::sync::mpsc::channel` ([#228])
+- `lint.env-mutation` reports a call to `std::env::set_var` or `std::env::remove_var`, which changes the environment that every thread of the process shares ([#231])
+- `lint.regex-per-call` reports a `Regex` with a literal pattern that compiles each time its code runs, instead of once in a `static` ([#230])
+- `lint.fixed-test-port` reports a fixed port on a loopback or wildcard address that a test binds or connects to ([#232])
+- `lint.test-sleep` reports a call to `std::thread::sleep`, `tokio::time::sleep`, or `tokio::time::sleep_until` in test code, except a Tokio sleep in a test whose Tokio clock starts paused ([#233])
+
 ## [0.5.1] - 2026-12-17
 
 ### Fixed
@@ -204,3 +221,16 @@ and this project adheres to
 [#162]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/162
 [0.5.1]: https://github.com/aonyx-ai/stiles-aonyx-rules/releases/tag/stiles-aonyx-rules@0.5.1
 [#216]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/216
+[0.5.2]: https://github.com/aonyx-ai/stiles-aonyx-rules/releases/tag/stiles-aonyx-rules@0.5.2
+[#221]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/221
+[#223]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/223
+[#219]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/219
+[#225]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/225
+[#224]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/224
+[#227]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/227
+[#229]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/229
+[#228]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/228
+[#231]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/231
+[#230]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/230
+[#232]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/232
+[#233]: https://github.com/aonyx-ai/stiles-aonyx-rules/pull/233
