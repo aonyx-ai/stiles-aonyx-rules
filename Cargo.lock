@@ -392,6 +392,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d45db016d36b838f563236e9193d0ee6ce38f3f68b6c94e914b4929c96bbb890"
 
 [[package]]
+name = "fixed_test_port"
+version = "0.5.1"
+dependencies = [
+ "example_pair",
+ "stiles-plugin",
+ "stiles-rust",
+ "stiles-testing",
+ "stiles-types",
+ "test_decorations",
+]
+
+[[package]]
 name = "fnv"
 version = "1.0.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -991,6 +1003,7 @@ dependencies = [
  "error_enum_shape",
  "external_type_in_port",
  "facade_bypass_import",
+ "fixed_test_port",
  "function_scoped_import",
  "inline_comment",
  "inline_doc_link",
