@@ -38,6 +38,7 @@ pub use pub_anyhow_result;
 pub use pub_field;
 pub use repeated_field_access;
 pub use repeated_primitive_params;
+pub use select_macro;
 pub use single_variant_branch;
 pub use split_binding;
 pub use terminal_output;

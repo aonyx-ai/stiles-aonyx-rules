@@ -44,6 +44,7 @@ pub_anyhow_result = { path = "../../lints/pub_anyhow_result", default-features =
 pub_field = { path = "../../lints/pub_field", default-features = false }
 repeated_field_access = { path = "../../lints/repeated_field_access", default-features = false }
 repeated_primitive_params = { path = "../../lints/repeated_primitive_params", default-features = false }
+select_macro = { path = "../../lints/select_macro", default-features = false }
 single_variant_branch = { path = "../../lints/single_variant_branch", default-features = false }
 split_binding = { path = "../../lints/split_binding", default-features = false }
 terminal_output = { path = "../../lints/terminal_output", default-features = false }
