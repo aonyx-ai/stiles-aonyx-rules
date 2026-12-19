@@ -24,6 +24,7 @@ pub use env_mutation;
 pub use error_enum_shape;
 pub use external_type_in_port;
 pub use facade_bypass_import;
+pub use fixed_test_port;
 pub use function_scoped_import;
 pub use inline_comment;
 pub use inline_doc_link;

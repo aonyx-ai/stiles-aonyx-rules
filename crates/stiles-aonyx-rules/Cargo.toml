@@ -30,6 +30,7 @@ env_mutation = { path = "../../lints/env_mutation", default-features = false }
 error_enum_shape = { path = "../../lints/error_enum_shape", default-features = false }
 external_type_in_port = { path = "../../lints/external_type_in_port", default-features = false }
 facade_bypass_import = { path = "../../lints/facade_bypass_import", default-features = false }
+fixed_test_port = { path = "../../lints/fixed_test_port", default-features = false }
 function_scoped_import = { path = "../../lints/function_scoped_import", default-features = false }
 inline_comment = { path = "../../lints/inline_comment", default-features = false }
 inline_doc_link = { path = "../../lints/inline_doc_link", default-features = false }
