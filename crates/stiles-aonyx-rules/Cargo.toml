@@ -20,6 +20,7 @@ publish = false
 anyhow_missing_context = { path = "../../lints/anyhow_missing_context", default-features = false }
 bool_param = { path = "../../lints/bool_param", default-features = false }
 commented_out_code = { path = "../../lints/commented_out_code", default-features = false }
+conditional_assertion = { path = "../../lints/conditional_assertion", default-features = false }
 derive_order = { path = "../../lints/derive_order", default-features = false }
 discarded_error = { path = "../../lints/discarded_error", default-features = false }
 doc_summary_period = { path = "../../lints/doc_summary_period", default-features = false }
