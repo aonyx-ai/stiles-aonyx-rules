@@ -823,6 +823,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "select_macro"
+version = "0.5.1"
+dependencies = [
+ "example_pair",
+ "stiles-plugin",
+ "stiles-rust",
+ "stiles-testing",
+ "stiles-types",
+]
+
+[[package]]
 name = "semver"
 version = "1.0.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -971,6 +982,7 @@ dependencies = [
  "pub_field",
  "repeated_field_access",
  "repeated_primitive_params",
+ "select_macro",
  "single_variant_branch",
  "split_binding",
  "terminal_output",
