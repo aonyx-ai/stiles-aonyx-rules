@@ -49,6 +49,7 @@ split_binding = { path = "../../lints/split_binding", default-features = false }
 terminal_output = { path = "../../lints/terminal_output", default-features = false }
 test_only_branch = { path = "../../lints/test_only_branch", default-features = false }
 todo_comment = { path = "../../lints/todo_comment", default-features = false }
+unbounded_channel = { path = "../../lints/unbounded_channel", default-features = false }
 unprefixed_submodule_path = { path = "../../lints/unprefixed_submodule_path", default-features = false }
 unseparated_test_body = { path = "../../lints/unseparated_test_body", default-features = false }
 unsorted_test = { path = "../../lints/unsorted_test", default-features = false }

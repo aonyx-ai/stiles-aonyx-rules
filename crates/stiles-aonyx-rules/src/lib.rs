@@ -43,6 +43,7 @@ pub use split_binding;
 pub use terminal_output;
 pub use test_only_branch;
 pub use todo_comment;
+pub use unbounded_channel;
 pub use unprefixed_submodule_path;
 pub use unseparated_test_body;
 pub use unsorted_test;
