@@ -949,6 +949,7 @@ dependencies = [
  "single_variant_branch",
  "split_binding",
  "terminal_output",
+ "test_only_branch",
  "todo_comment",
  "unprefixed_submodule_path",
  "unseparated_test_body",
@@ -1129,6 +1130,19 @@ dependencies = [
  "stiles-rust",
  "stiles-testing",
  "stiles-types",
+]
+
+[[package]]
+name = "test_only_branch"
+version = "0.5.1"
+dependencies = [
+ "attribute",
+ "example_pair",
+ "stiles-plugin",
+ "stiles-rust",
+ "stiles-testing",
+ "stiles-types",
+ "test_decorations",
 ]
 
 [[package]]
