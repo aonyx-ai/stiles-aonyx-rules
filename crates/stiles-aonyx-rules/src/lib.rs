@@ -46,6 +46,7 @@ pub use single_variant_branch;
 pub use split_binding;
 pub use terminal_output;
 pub use test_only_branch;
+pub use test_sleep;
 pub use todo_comment;
 pub use unbounded_channel;
 pub use unprefixed_submodule_path;

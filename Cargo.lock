@@ -1025,6 +1025,7 @@ dependencies = [
  "split_binding",
  "terminal_output",
  "test_only_branch",
+ "test_sleep",
  "todo_comment",
  "unbounded_channel",
  "unprefixed_submodule_path",
@@ -1211,6 +1212,19 @@ dependencies = [
 
 [[package]]
 name = "test_only_branch"
+version = "0.5.1"
+dependencies = [
+ "attribute",
+ "example_pair",
+ "stiles-plugin",
+ "stiles-rust",
+ "stiles-testing",
+ "stiles-types",
+ "test_decorations",
+]
+
+[[package]]
+name = "test_sleep"
 version = "0.5.1"
 dependencies = [
  "attribute",
