@@ -21,6 +21,7 @@ anyhow_missing_context = { path = "../../lints/anyhow_missing_context", default-
 bool_param = { path = "../../lints/bool_param", default-features = false }
 commented_out_code = { path = "../../lints/commented_out_code", default-features = false }
 derive_order = { path = "../../lints/derive_order", default-features = false }
+discarded_error = { path = "../../lints/discarded_error", default-features = false }
 doc_summary_period = { path = "../../lints/doc_summary_period", default-features = false }
 doc_summary_person = { path = "../../lints/doc_summary_person", default-features = false }
 error_enum_shape = { path = "../../lints/error_enum_shape", default-features = false }

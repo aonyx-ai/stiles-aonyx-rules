@@ -15,6 +15,7 @@ pub use anyhow_missing_context;
 pub use bool_param;
 pub use commented_out_code;
 pub use derive_order;
+pub use discarded_error;
 pub use doc_summary_period;
 pub use doc_summary_person;
 pub use error_enum_shape;
