@@ -182,6 +182,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "conditional_assertion"
+version = "0.5.1"
+dependencies = [
+ "attribute",
+ "example_pair",
+ "stiles-plugin",
+ "stiles-rust",
+ "stiles-testing",
+ "stiles-types",
+]
+
+[[package]]
 name = "core_detect"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -924,6 +936,7 @@ dependencies = [
  "anyhow_missing_context",
  "bool_param",
  "commented_out_code",
+ "conditional_assertion",
  "derive_order",
  "discarded_error",
  "doc_summary_period",
