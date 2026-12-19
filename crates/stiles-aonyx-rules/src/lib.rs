@@ -36,6 +36,7 @@ pub use open_vocabulary;
 pub use outer_module_doc;
 pub use pub_anyhow_result;
 pub use pub_field;
+pub use regex_per_call;
 pub use repeated_field_access;
 pub use repeated_primitive_params;
 pub use select_macro;
