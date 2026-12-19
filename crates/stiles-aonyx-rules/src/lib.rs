@@ -13,6 +13,7 @@
 
 pub use anyhow_missing_context;
 pub use bool_param;
+pub use cloning_getter;
 pub use commented_out_code;
 pub use conditional_assertion;
 pub use derive_order;

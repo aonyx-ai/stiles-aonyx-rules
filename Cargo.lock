@@ -169,6 +169,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cloning_getter"
+version = "0.5.1"
+dependencies = [
+ "example_pair",
+ "stiles-plugin",
+ "stiles-rust",
+ "stiles-testing",
+ "stiles-types",
+]
+
+[[package]]
 name = "commented_out_code"
 version = "0.5.1"
 dependencies = [
@@ -935,6 +946,7 @@ version = "0.5.1"
 dependencies = [
  "anyhow_missing_context",
  "bool_param",
+ "cloning_getter",
  "commented_out_code",
  "conditional_assertion",
  "derive_order",
