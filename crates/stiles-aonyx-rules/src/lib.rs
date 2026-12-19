@@ -20,6 +20,7 @@ pub use derive_order;
 pub use discarded_error;
 pub use doc_summary_period;
 pub use doc_summary_person;
+pub use env_mutation;
 pub use error_enum_shape;
 pub use external_type_in_port;
 pub use facade_bypass_import;

@@ -310,6 +310,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "env_mutation"
+version = "0.5.1"
+dependencies = [
+ "example_pair",
+ "stiles-plugin",
+ "stiles-rust",
+ "stiles-testing",
+ "stiles-types",
+ "test_decorations",
+]
+
+[[package]]
 name = "equivalent"
 version = "1.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -975,6 +987,7 @@ dependencies = [
  "discarded_error",
  "doc_summary_period",
  "doc_summary_person",
+ "env_mutation",
  "error_enum_shape",
  "external_type_in_port",
  "facade_bypass_import",
